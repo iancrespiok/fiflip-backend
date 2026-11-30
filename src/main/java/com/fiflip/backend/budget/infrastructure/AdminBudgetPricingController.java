@@ -1,5 +1,6 @@
 package com.fiflip.backend.budget.infrastructure;
 
+import com.fiflip.backend.budget.application.BudgetBreakdown;
 import com.fiflip.backend.budget.application.BudgetCalculationUseCases;
 import com.fiflip.backend.budget.application.BudgetResult;
 import com.fiflip.backend.budget.application.PriceUpdateCommand;
@@ -61,5 +62,12 @@ public class AdminBudgetPricingController {
         List<RoomInput> rooms = request.rooms().stream().map(RoomRequest::toInput).toList();
         BudgetResult result = budgetCalculationUseCases.calculateCost(rooms);
         return new CalculateResponse(result.total(), result.roomTotals().stream().map(RoomResult::new).toList());
+    }
+
+    // Costo de cada ítem (rubro, material y mano de obra), para el resumen por rubro de "Generar presupuesto".
+    @PostMapping("/breakdown")
+    public BudgetBreakdown breakdown(@Valid @RequestBody CalculateRequest request) {
+        List<RoomInput> rooms = request.rooms().stream().map(RoomRequest::toInput).toList();
+        return budgetCalculationUseCases.breakdown(rooms);
     }
 }
