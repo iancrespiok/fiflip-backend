@@ -3,6 +3,7 @@ package com.fiflip.backend.budget.application;
 import com.fiflip.backend.budget.domain.PricingItem;
 import com.fiflip.backend.budget.domain.PricingUnit;
 import com.fiflip.backend.budget.domain.RoomType;
+import com.fiflip.backend.budget.domain.Trade;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -148,6 +149,30 @@ class BudgetCalculationServiceTest {
                 new RoomInput(RoomType.TERRAZA, 4, 3, 1.5, Set.of("aire"))));
 
         assertEquals(List.of(0.0), result.roomTotals());
+    }
+
+    @Test
+    void breakdownSplitsEachItemIntoMaterialAndLaborWithItsTradeAndNoMargin() {
+        // 4 x 3 m, 2.6 m high: 48.4 m2 painted (walls + ceiling), 12 m2 of floor
+        RoomInput habitacion = new RoomInput(RoomType.HABITACION, 4, 3, 2.6, Set.of("pintar", "pisos", "luminaria"));
+
+        BudgetBreakdown breakdown = service.breakdown(List.of(habitacion));
+
+        assertEquals(20.0, breakdown.marginPercent());
+        assertEquals(List.of(
+                new ItemCost("luminaria", Trade.ELECTRICIDAD, 600, 300),
+                new ItemCost("pintar", Trade.PINTURA, 1000 + 500 + 200, 48.4 * 100), // 1 balde de cada uno + MO por m²
+                new ItemCost("pisos", Trade.ALBANILERIA, 12 * 300, 12 * 200)), breakdown.rooms().get(0));
+    }
+
+    @Test
+    void breakdownAddsUpToTheCost() {
+        RoomInput terraza = new RoomInput(RoomType.TERRAZA, 4, 3, 2.6, Set.of("impermeabilizar", "tanque"));
+
+        double breakdownTotal = service.breakdown(List.of(terraza)).rooms().get(0).stream()
+                .mapToDouble(item -> item.material() + item.labor()).sum();
+
+        assertEquals(service.calculateCost(List.of(terraza)).total(), breakdownTotal);
     }
 
     private record InMemoryCatalog(List<PricingItem> items) implements PricingCatalogRepository {

@@ -75,4 +75,31 @@ public final class RoomItemCatalog {
     public static Map<String, ItemPricing> itemsFor(RoomType type) {
         return BY_TYPE.getOrDefault(type, Map.of());
     }
+
+    // Rubro de cada ítem del checklist. La misma clave es el mismo trabajo en cualquier tipo de
+    // habitación (pintar, pisos, techo...), así que alcanza con un mapa por clave.
+    private static final Map<String, Trade> TRADES = Map.ofEntries(
+            Map.entry("pisos", Trade.ALBANILERIA),
+            Map.entry("revestimientos", Trade.ALBANILERIA),
+            Map.entry("ampliar", Trade.ALBANILERIA),
+            Map.entry("impermeabilizar", Trade.ALBANILERIA),
+            Map.entry("pintar", Trade.PINTURA),
+            Map.entry("techo", Trade.DURLOCK),
+            Map.entry("enchufes", Trade.ELECTRICIDAD),
+            Map.entry("luminaria", Trade.ELECTRICIDAD),
+            Map.entry("sanitarios", Trade.PLOMERIA),
+            Map.entry("ducha", Trade.PLOMERIA),
+            Map.entry("tanque", Trade.PLOMERIA),
+            Map.entry("griferias", Trade.GRIFERIA),
+            Map.entry("abertura", Trade.ABERTURAS),
+            Map.entry("puerta_corrediza", Trade.ABERTURAS),
+            Map.entry("muebles", Trade.CARPINTERIA),
+            Map.entry("vanitory", Trade.CARPINTERIA),
+            Map.entry("placar", Trade.CARPINTERIA),
+            Map.entry("mesadas", Trade.MESADAS),
+            Map.entry("aire", Trade.ELECTRODOMESTICOS));
+
+    public static Trade tradeOf(String itemKey) {
+        return TRADES.getOrDefault(itemKey, Trade.OTROS);
+    }
 }
