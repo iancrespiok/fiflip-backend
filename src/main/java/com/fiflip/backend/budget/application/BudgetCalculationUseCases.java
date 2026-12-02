@@ -10,4 +10,7 @@ public interface BudgetCalculationUseCases {
 
     /** Costo sin margen de cada ítem de cada habitación, con su rubro y material/mano de obra por separado. */
     BudgetBreakdown breakdown(List<RoomInput> rooms);
+
+    /** Qué fórmula y qué precios usa cada ítem, por tipo de habitación. */
+    BudgetMethodology methodology();
 }

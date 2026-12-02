@@ -1,13 +1,17 @@
 package com.fiflip.backend.budget.application;
 
+import com.fiflip.backend.budget.domain.FloorType;
 import com.fiflip.backend.budget.domain.ItemPricing;
 import com.fiflip.backend.budget.domain.PricingItem;
 import com.fiflip.backend.budget.domain.RoomItemCatalog;
+import com.fiflip.backend.budget.domain.RoomType;
 import com.fiflip.backend.budget.domain.Surface;
 import com.fiflip.backend.budget.domain.Trade;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -40,6 +44,22 @@ public class BudgetCalculationService implements BudgetCalculationUseCases {
         Map<String, Double> prices = loadPrices();
         List<List<ItemCost>> items = rooms.stream().map(room -> roomItems(room, prices)).toList();
         return new BudgetBreakdown(price(prices, "margin_percent"), items);
+    }
+
+    @Override
+    public BudgetMethodology methodology() {
+        List<BudgetMethodology.RoomMethodology> rooms = Arrays.stream(RoomType.values())
+                .map(type -> new BudgetMethodology.RoomMethodology(type, RoomItemCatalog.itemsFor(type).entrySet().stream()
+                        .sorted(Map.Entry.comparingByKey())
+                        .map(entry -> BudgetMethodology.ItemMethodology.of(entry.getKey(), RoomItemCatalog.tradeOf(entry.getKey()), entry.getValue()))
+                        .toList()))
+                .toList();
+        Map<FloorType, BudgetMethodology.ItemMethodology> floors = new EnumMap<>(FloorType.class);
+        for (FloorType floorType : FloorType.values()) {
+            floors.put(floorType, BudgetMethodology.ItemMethodology.of(RoomItemCatalog.FLOOR_ITEM,
+                    RoomItemCatalog.tradeOf(RoomItemCatalog.FLOOR_ITEM), RoomItemCatalog.floorPricing(floorType)));
+        }
+        return new BudgetMethodology(rooms, floors, PAINT_BUCKET_COVERAGE_M2, PUTTY_BUCKET_COVERAGE_M2, PRIMER_COVERAGE_M2);
     }
 
     private Map<String, Double> loadPrices() {

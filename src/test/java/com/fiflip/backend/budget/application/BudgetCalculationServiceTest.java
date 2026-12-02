@@ -185,6 +185,20 @@ class BudgetCalculationServiceTest {
     }
 
     @Test
+    void methodologyDescribesEachItemWithTheSameFormulaTheCalculationUses() {
+        BudgetMethodology methodology = service.methodology();
+
+        List<BudgetMethodology.ItemMethodology> terraza = methodology.rooms().stream()
+                .filter(r -> r.type() == RoomType.TERRAZA).findFirst().orElseThrow().items();
+        assertEquals(new BudgetMethodology.ItemMethodology("impermeabilizar", Trade.ALBANILERIA, BudgetMethodology.Formula.FLOOR_AREA,
+                "waterproofing_material_m2", "waterproofing_labor_m2", false), terraza.get(0));
+        assertEquals(new BudgetMethodology.ItemMethodology("pintar", Trade.PINTURA, BudgetMethodology.Formula.PAINT,
+                null, "paint_labor_m2", false), terraza.stream().filter(i -> i.key().equals("pintar")).findFirst().orElseThrow());
+        assertEquals("pvc_click_material_m2", methodology.floors().get(FloorType.PVC).materialKey());
+        assertEquals(100, methodology.paintBucketCoverageM2());
+    }
+
+    @Test
     void breakdownAddsUpToTheCost() {
         RoomInput terraza = new RoomInput(RoomType.TERRAZA, 4, 3, 2.6, Set.of("impermeabilizar", "tanque"));
 
