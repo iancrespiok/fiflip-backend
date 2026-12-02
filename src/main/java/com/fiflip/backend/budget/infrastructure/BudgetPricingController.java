@@ -3,6 +3,7 @@ package com.fiflip.backend.budget.infrastructure;
 import com.fiflip.backend.budget.application.BudgetCalculationUseCases;
 import com.fiflip.backend.budget.application.BudgetResult;
 import com.fiflip.backend.budget.application.RoomInput;
+import com.fiflip.backend.budget.domain.FloorType;
 import com.fiflip.backend.budget.domain.RoomType;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotEmpty;
@@ -31,10 +32,11 @@ public class BudgetPricingController {
             @Positive double largo,
             @Positive double ancho,
             @Positive double altura,
-            @NotNull Set<String> itemKeys) {
+            @NotNull Set<String> itemKeys,
+            FloorType floorType) { // opcional: sin él, cerámico
 
         RoomInput toInput() {
-            return new RoomInput(type, largo, ancho, altura, itemKeys);
+            return new RoomInput(type, largo, ancho, altura, itemKeys, floorType);
         }
     }
 

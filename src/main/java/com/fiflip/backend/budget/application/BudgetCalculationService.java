@@ -69,6 +69,9 @@ public class BudgetCalculationService implements BudgetCalculationUseCases {
             if (pricing == null) {
                 continue; // unknown item key for this room type: silently ignored
             }
+            if (RoomItemCatalog.FLOOR_ITEM.equals(key)) {
+                pricing = RoomItemCatalog.floorPricing(room.floorType());
+            }
             Trade trade = RoomItemCatalog.tradeOf(key);
             items.add(itemCost(key, trade, pricing, room, prices));
         }
