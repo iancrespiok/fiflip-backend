@@ -97,6 +97,17 @@ public class PricingSeeder implements CommandLineRunner {
             new PricingItem("water_tank_material_fixed", "Mover tanque de agua (material)", "TERRAZA", PricingUnit.FIXED, 90000),
             new PricingItem("water_tank_labor_fixed", "Mover tanque de agua (mano de obra)", "TERRAZA", PricingUnit.FIXED, 150000),
 
+            // FRECUENTES — trabajos de toda la obra que se agregan con un botón en "Generar presupuesto"
+            // (ítems generales): el precio es el de una obra típica y se ajusta en cada presupuesto.
+            new PricingItem("ppr_plumbing_material_fixed", "Tendido de plomería en PPR termofusión (material)", "FRECUENTES", PricingUnit.FIXED, 1500000),
+            new PricingItem("ppr_plumbing_labor_fixed", "Tendido de plomería en PPR termofusión (mano de obra)", "FRECUENTES", PricingUnit.FIXED, 2100000),
+            new PricingItem("electrical_rewire_material_fixed", "Tendido eléctrico y tablero nuevos (material)", "FRECUENTES", PricingUnit.FIXED, 900000),
+            new PricingItem("electrical_rewire_labor_fixed", "Tendido eléctrico y tablero nuevos (mano de obra)", "FRECUENTES", PricingUnit.FIXED, 1100000),
+            new PricingItem("drains_material_fixed", "Desagües en polipropileno (material)", "FRECUENTES", PricingUnit.FIXED, 400000),
+            new PricingItem("drains_labor_fixed", "Desagües en polipropileno (mano de obra)", "FRECUENTES", PricingUnit.FIXED, 600000),
+            new PricingItem("debris_cleanup_material_fixed", "Volquetes y retiro de escombros", "FRECUENTES", PricingUnit.FIXED, 250000),
+            new PricingItem("debris_cleanup_labor_fixed", "Limpieza final de obra (mano de obra)", "FRECUENTES", PricingUnit.FIXED, 150000),
+
             // CONFIG
             new PricingItem("margin_percent", "Margen de ganancia (%)", "CONFIG", PricingUnit.PERCENT, 20));
 
