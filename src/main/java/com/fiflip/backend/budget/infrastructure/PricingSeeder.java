@@ -42,6 +42,10 @@ public class PricingSeeder implements CommandLineRunner {
             // GENERAL — piso, revestimientos y techo: material y mano de obra por separado
             new PricingItem("floor_material_m2", "Piso — cerámico/porcelanato (material) — por m²", "GENERAL", PricingUnit.M2, 27000),
             new PricingItem("floor_labor_m2", "Piso — colocación (mano de obra) — por m²", "GENERAL", PricingUnit.M2, 18000),
+            new PricingItem("parquet_polish_material_m2", "Piso — pulido y plastificado de parquet (material) — por m²", "GENERAL", PricingUnit.M2, 6000),
+            new PricingItem("parquet_polish_labor_m2", "Piso — pulido y plastificado de parquet (mano de obra) — por m²", "GENERAL", PricingUnit.M2, 12000),
+            new PricingItem("pvc_click_material_m2", "Piso — PVC tipo clic (material) — por m²", "GENERAL", PricingUnit.M2, 22000),
+            new PricingItem("pvc_click_labor_m2", "Piso — PVC tipo clic, colocación (mano de obra) — por m²", "GENERAL", PricingUnit.M2, 8000),
             new PricingItem("wall_covering_material_m2", "Revestimientos — cerámico (material) — por m²", "GENERAL", PricingUnit.M2, 25000),
             new PricingItem("wall_covering_labor_m2", "Revestimientos — colocación (mano de obra) — por m²", "GENERAL", PricingUnit.M2, 17000),
             new PricingItem("ceiling_gypsum_material_m2", "Cielorraso placas de yeso + dicroicos (material) — por m²", "GENERAL", PricingUnit.M2, 23000),

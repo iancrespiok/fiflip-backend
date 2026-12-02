@@ -76,6 +76,19 @@ public final class RoomItemCatalog {
         return BY_TYPE.getOrDefault(type, Map.of());
     }
 
+    // "pisos" se cobra según el tipo de piso elegido; los tipos de habitación de arriba tienen el
+    // cerámico, que es el default (y lo único que ofrece la calculadora pública).
+    public static final String FLOOR_ITEM = "pisos";
+
+    private static final Map<FloorType, ItemPricing> FLOORS = Map.of(
+            FloorType.CERAMICO, new ItemPricing.AreaSplit("floor_material_m2", "floor_labor_m2", Surface.FLOOR),
+            FloorType.PARQUET, new ItemPricing.AreaSplit("parquet_polish_material_m2", "parquet_polish_labor_m2", Surface.FLOOR),
+            FloorType.PVC, new ItemPricing.AreaSplit("pvc_click_material_m2", "pvc_click_labor_m2", Surface.FLOOR));
+
+    public static ItemPricing floorPricing(FloorType floorType) {
+        return FLOORS.get(floorType);
+    }
+
     // Rubro de cada ítem del checklist. La misma clave es el mismo trabajo en cualquier tipo de
     // habitación (pintar, pisos, techo...), así que alcanza con un mapa por clave.
     private static final Map<String, Trade> TRADES = Map.ofEntries(

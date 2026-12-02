@@ -1,5 +1,6 @@
 package com.fiflip.backend.budget.application;
 
+import com.fiflip.backend.budget.domain.FloorType;
 import com.fiflip.backend.budget.domain.PricingItem;
 import com.fiflip.backend.budget.domain.PricingUnit;
 import com.fiflip.backend.budget.domain.RoomType;
@@ -24,6 +25,10 @@ class BudgetCalculationServiceTest {
             new PricingItem("lighting_labor_fixed", "Luminaria MO", "HABITACIÓN", PricingUnit.FIXED, 300),
             new PricingItem("floor_material_m2", "Piso", "GENERAL", PricingUnit.M2, 300),
             new PricingItem("floor_labor_m2", "Piso MO", "GENERAL", PricingUnit.M2, 200),
+            new PricingItem("parquet_polish_material_m2", "Plastificado", "GENERAL", PricingUnit.M2, 40),
+            new PricingItem("parquet_polish_labor_m2", "Pulido MO", "GENERAL", PricingUnit.M2, 60),
+            new PricingItem("pvc_click_material_m2", "PVC", "GENERAL", PricingUnit.M2, 150),
+            new PricingItem("pvc_click_labor_m2", "PVC MO", "GENERAL", PricingUnit.M2, 50),
             new PricingItem("ac_material_fixed", "Aire", "GENERAL", PricingUnit.FIXED, 5000),
             new PricingItem("ac_labor_fixed", "Aire MO", "GENERAL", PricingUnit.FIXED, 1000),
             new PricingItem("door_window_material_fixed", "Abertura", "GENERAL", PricingUnit.FIXED, 2000),
@@ -149,6 +154,20 @@ class BudgetCalculationServiceTest {
                 new RoomInput(RoomType.TERRAZA, 4, 3, 1.5, Set.of("aire"))));
 
         assertEquals(List.of(0.0), result.roomTotals());
+    }
+
+    @Test
+    void floorsArePricedByTheChosenFloorTypeAndDefaultToCeramic() {
+        Set<String> pisos = Set.of("pisos");
+        BudgetBreakdown breakdown = service.breakdown(List.of(
+                new RoomInput(RoomType.HABITACION, 4, 3, 2.6, pisos),
+                new RoomInput(RoomType.HABITACION, 4, 3, 2.6, pisos, FloorType.PARQUET),
+                new RoomInput(RoomType.HABITACION, 4, 3, 2.6, pisos, FloorType.PVC)));
+
+        // 12 m² cada una
+        assertEquals(new ItemCost("pisos", Trade.ALBANILERIA, 12 * 300, 12 * 200), breakdown.rooms().get(0).get(0));
+        assertEquals(new ItemCost("pisos", Trade.ALBANILERIA, 12 * 40, 12 * 60), breakdown.rooms().get(1).get(0));
+        assertEquals(new ItemCost("pisos", Trade.ALBANILERIA, 12 * 150, 12 * 50), breakdown.rooms().get(2).get(0));
     }
 
     @Test
