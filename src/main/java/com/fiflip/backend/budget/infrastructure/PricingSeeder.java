@@ -84,6 +84,8 @@ public class PricingSeeder implements CommandLineRunner {
             new PricingItem("faucet_labor_fixed", "Griferías (mano de obra)", "COCINA", PricingUnit.FIXED, 40000),
             new PricingItem("countertop_material_fixed", "Mesadas (material)", "COCINA", PricingUnit.FIXED, 280000),
             new PricingItem("countertop_labor_fixed", "Mesadas (mano de obra)", "COCINA", PricingUnit.FIXED, 100000),
+            new PricingItem("oven_cooktop_material_fixed", "Horno y anafe nuevos (material/equipos)", "COCINA", PricingUnit.FIXED, 700000),
+            new PricingItem("oven_cooktop_labor_fixed", "Horno y anafe nuevos (instalación)", "COCINA", PricingUnit.FIXED, 80000),
 
             // HABITACIÓN
             new PricingItem("closet_doors_material_fixed", "Puertas de placar (material)", "HABITACIÓN", PricingUnit.FIXED, 100000),

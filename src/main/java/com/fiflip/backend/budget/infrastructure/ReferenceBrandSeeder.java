@@ -26,6 +26,7 @@ public class ReferenceBrandSeeder implements CommandLineRunner {
             new ReferenceBrand("ELECTRICIDAD", "Material eléctrico (cables, tablero, tapas de enchufes)", 90, ""),
             new ReferenceBrand("PPR", "Cañerías PPR", 100, ""),
             new ReferenceBrand("AIRE", "Aire acondicionado", 110, ""),
+            new ReferenceBrand("HORNO_ANAFE", "Horno y anafe", 115, ""),
             // No es una marca sino la línea de aberturas: el frontend la muestra sin "marcas de referencia:".
             new ReferenceBrand("ABERTURAS", "Aberturas (aclaración de línea y vidrio)", 120,
                     "línea Módena con vidrio reforzado, color blanco o negro"));

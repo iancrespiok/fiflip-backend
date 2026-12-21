@@ -30,7 +30,7 @@ class ReferenceBrandTests {
         brands.updateBrands(Map.of("SANITARIOS", "  Ferrum, Roca ", "NO_EXISTE", "x"));
 
         assertEquals("Ferrum, Roca", brandsOf("SANITARIOS"));
-        assertEquals(12, brands.listBrands().size());
+        assertEquals(13, brands.listBrands().size());
     }
 
     private String brandsOf(String key) {

@@ -34,6 +34,7 @@ public final class RoomItemCatalog {
             Map.entry("revestimientos", new ItemPricing.AreaSplit("wall_covering_material_m2", "wall_covering_labor_m2", Surface.WALL)),
             Map.entry("griferias", new ItemPricing.FixedSplit("faucet_material_fixed", "faucet_labor_fixed")),
             Map.entry("mesadas", new ItemPricing.FixedSplit("countertop_material_fixed", "countertop_labor_fixed")),
+            Map.entry("horno_anafe", new ItemPricing.FixedSplit("oven_cooktop_material_fixed", "oven_cooktop_labor_fixed")),
             Map.entry("enchufes", new ItemPricing.FixedSplit("outlets_material_fixed", "outlets_labor_fixed")),
             Map.entry("techo", new ItemPricing.AreaSplit("ceiling_gypsum_material_m2", "ceiling_gypsum_labor_m2", Surface.FLOOR)),
             Map.entry("pintar", new ItemPricing.Paint(true)),
@@ -110,6 +111,7 @@ public final class RoomItemCatalog {
             Map.entry("vanitory", Trade.CARPINTERIA),
             Map.entry("placar", Trade.CARPINTERIA),
             Map.entry("mesadas", Trade.MESADAS),
+            Map.entry("horno_anafe", Trade.ELECTRODOMESTICOS),
             Map.entry("aire", Trade.ELECTRODOMESTICOS));
 
     public static Trade tradeOf(String itemKey) {
