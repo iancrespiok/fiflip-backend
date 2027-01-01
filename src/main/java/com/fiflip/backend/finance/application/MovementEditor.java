@@ -48,6 +48,26 @@ final class MovementEditor {
         return MAPPER.writeValueAsString(root);
     }
 
+    // El movimiento tal cual está guardado (tira MovementNotFound si no existe).
+    static JsonNode find(String data, String movementId) {
+        ArrayNode list = movements(parseObject(data, "data"));
+        return list.get(indexOf(list, movementId));
+    }
+
+    // Pone un campo de texto en un movimiento sin tocar el resto.
+    static String stamp(String data, String movementId, String field, String value) {
+        ObjectNode root = parseObject(data, "data");
+        ArrayNode list = movements(root);
+        ((ObjectNode) list.get(indexOf(list, movementId))).put(field, value);
+        return MAPPER.writeValueAsString(root);
+    }
+
+    // Un campo de texto de la raíz del JSON de la operación ("" si no está).
+    static String text(String data, String field) {
+        JsonNode node = parseObject(data, "data").get(field);
+        return node == null || node.isNull() ? "" : node.asString().trim();
+    }
+
     // null si no existe; el id del socio que lo cargó, o null si lo cargó el admin.
     static Long createdBy(String data, String movementId) {
         ArrayNode list = movements(parseObject(data, "data"));

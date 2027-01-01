@@ -10,19 +10,25 @@ import com.fiflip.backend.storage.UploadedFile;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import tools.jackson.databind.JsonNode;
+
+import java.time.Instant;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
+import java.util.regex.Pattern;
 
 @Service
 public class FinanceService implements FinanceUseCases {
 
     private final FinanceRepository repository;
     private final ObjectStorage objectStorage;
+    private final PaymentNotifier paymentNotifier;
 
-    public FinanceService(FinanceRepository repository, ObjectStorage objectStorage) {
+    public FinanceService(FinanceRepository repository, ObjectStorage objectStorage, PaymentNotifier paymentNotifier) {
         this.repository = repository;
         this.objectStorage = objectStorage;
+        this.paymentNotifier = paymentNotifier;
     }
 
     // --- Operaciones ---
@@ -94,6 +100,37 @@ public class FinanceService implements FinanceUseCases {
                     return repository.saveOperation(op.withData(MovementEditor.remove(op.data(), movementId)));
                 });
     }
+
+    @Override
+    @Transactional
+    public Optional<FinanceOperation> notifyPayment(Session session, Long operationId, String movementId, Double collected, Double remaining) {
+        return editableOperation(session, operationId)
+                .filter(op -> MovementEditor.exists(op.data(), movementId))
+                .map(op -> {
+                    String to = MovementEditor.text(op.data(), "clientEmail");
+                    if (!EMAIL.matcher(to).matches()) {
+                        throw new FinanceExceptions.BadRequest("Cargá un mail válido del cliente en \"Editar datos\".");
+                    }
+                    JsonNode m = MovementEditor.find(op.data(), movementId);
+                    if (!"INCOME".equals(m.path("kind").asString(""))) {
+                        throw new FinanceExceptions.BadRequest("Solo se avisa de los pagos (ingresos).");
+                    }
+                    String work = MovementEditor.text(op.data(), "address");
+                    paymentNotifier.paymentReceived(new PaymentNotice(
+                            to,
+                            MovementEditor.text(op.data(), "client"),
+                            work.isEmpty() ? op.name() : work,
+                            Money.format(m.path("amount").asDouble(0), m.path("currency").asString("USD")),
+                            Money.date(m.path("date").asString("")),
+                            m.path("description").asString(""),
+                            collected == null ? null : Money.format(collected, "USD"),
+                            remaining == null ? null : Money.format(remaining, "USD")));
+                    String data = MovementEditor.stamp(op.data(), movementId, "notifiedAt", Instant.now().toString());
+                    return repository.saveOperation(op.withData(data));
+                });
+    }
+
+    private static final Pattern EMAIL = Pattern.compile("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$");
 
     private Optional<FinanceOperation> editableOperation(Session session, Long operationId) {
         Optional<FinanceOperation> op = getOperation(session, operationId);

@@ -93,6 +93,18 @@ public class AdminFinanceController {
         return ok(finance.deleteMovement(session(request), id, movementId));
     }
 
+    // Mail al cliente: "recibimos tu pago". collected y remaining (USD) son opcionales.
+    public record PaymentNoticeRequest(Double collected, Double remaining) {
+    }
+
+    @PostMapping("/operations/{id}/movements/{movementId}/notify")
+    public ResponseEntity<FinanceOperation> notifyPayment(HttpServletRequest request, @PathVariable Long id,
+                                                          @PathVariable String movementId,
+                                                          @RequestBody(required = false) PaymentNoticeRequest body) {
+        PaymentNoticeRequest b = body == null ? new PaymentNoticeRequest(null, null) : body;
+        return ok(finance.notifyPayment(session(request), id, movementId, b.collected(), b.remaining()));
+    }
+
     // --- Socios e inversores ---
 
     @GetMapping("/partners")
@@ -162,6 +174,11 @@ public class AdminFinanceController {
     @ExceptionHandler(FinanceExceptions.BadRequest.class)
     public ResponseEntity<Map<String, String>> badRequest(FinanceExceptions.BadRequest e) {
         return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
+    }
+
+    @ExceptionHandler(FinanceExceptions.MailFailed.class)
+    public ResponseEntity<Map<String, String>> mailFailed(FinanceExceptions.MailFailed e) {
+        return ResponseEntity.status(502).body(Map.of("error", e.getMessage()));
     }
 
     private static <T> ResponseEntity<T> ok(Optional<T> value) {
