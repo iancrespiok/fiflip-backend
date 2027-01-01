@@ -31,6 +31,11 @@ fiflip:
   admin:
     password: ${ADMIN_PASSWORD:}
     token-secret: ${ADMIN_TOKEN_SECRET:change-me-in-production}
+    # Cuentas de Google con acceso de admin completo, separadas por coma.
+    emails: ${ADMIN_EMAILS:}
+  google:
+    # Client ID de OAuth ("Acceder con Google"); sin él, el login con Google queda apagado.
+    client-id: ${GOOGLE_CLIENT_ID:}
   r2:
     account-id: ${R2_ACCOUNT_ID:}
     access-key: ${R2_ACCESS_KEY_ID:}
