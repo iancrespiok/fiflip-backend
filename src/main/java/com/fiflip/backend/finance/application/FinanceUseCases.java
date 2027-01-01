@@ -34,6 +34,10 @@ public interface FinanceUseCases {
 
     Optional<FinanceOperation> deleteMovement(Session session, Long operationId, String movementId);
 
+    // Le manda al cliente el mail de "recibimos tu pago" por un ingreso ya cargado y lo marca con
+    // "notifiedAt". collected y remaining (USD) son opcionales: los calcula el frontend.
+    Optional<FinanceOperation> notifyPayment(Session session, Long operationId, String movementId, Double collected, Double remaining);
+
     List<Partner> listPartners(Session session);
 
     Partner createPartner(Session session, PartnerDetails details);

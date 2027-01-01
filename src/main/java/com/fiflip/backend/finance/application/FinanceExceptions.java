@@ -25,4 +25,11 @@ public final class FinanceExceptions {
             super(message);
         }
     }
+
+    /** No se pudo mandar un mail (502): el envío no está configurado o el proveedor lo rechazó. */
+    public static class MailFailed extends RuntimeException {
+        public MailFailed(String message) {
+            super(message);
+        }
+    }
 }
